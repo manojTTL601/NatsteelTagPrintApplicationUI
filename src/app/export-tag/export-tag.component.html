@@ -958,7 +958,8 @@
                                     [(ngModel)]="selectnewsampleselectedOrderType">
 
                                 <div class="col-sm-2">
-                                    <input [disabled]="toggledeliverylocsamplebtn" type="button" (click)="enablenewOrderType()" class="btn buttonPopUp button2"
+                                    <input [disabled]="toggledeliverylocsamplebtn" type="button"
+                                        (click)="enablenewOrderType()" class="btn buttonPopUp button2"
                                         style="width: 50%; margin-top: 2px; margin-bottom: 10px; margin-right: 0px;"
                                         value="Add">
                                 </div>
@@ -1076,6 +1077,236 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                <tr class="table-row-action edit-action"
+                                    *ngFor="let row of LoadToxmlPrecutSampleExport; let i=index">
+                                    <td>{{i + 1}}</td>
+                                    <td (dblclick)="edit(row,'Order_No')">
+                                        <div class="row" *ngIf="row.editFieldName=='Order_No'">
+                                            <div class="col-md-6">
+                                                <input type="text" [(ngModel)]="updatedOrder_No" name="updatedOrder_No"
+                                                    class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9; margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="update_Order_No(row, updatedOrder_No)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Order_No'">
+                                            {{row.Order_No}}
+                                        </div>
+
+                                    </td>
+                                    <td (dblclick)="edit(row,'Item_No')">
+                                        <div class="row" *ngIf="row.editFieldName=='Item_No'">
+                                            <div class="col-md-6">
+                                                <input type="text" [(ngModel)]="updatedItem_No" name="updatedItem_No"
+                                                    class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9px; margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="update_Item_No(row, updatedItem_No)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Item_No'">
+                                            {{row.Item_No}}
+                                        </div>
+
+                                    </td>
+                                    <td (dblclick)="edit(row,'Cust_Name')">
+                                        <div class="row" *ngIf="row.editFieldName=='Cust_Name'">
+                                            <div class="col-md-6">
+                                                <input type="text" [(ngModel)]="updatedCust_Name"
+                                                    name="updatedCust_Name" class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9px; margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="update_Cust_Name(row, updatedCust_Name)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Cust_Name'">
+                                            {{row.Cust_Name}}
+                                        </div>
+
+                                    </td>
+                                    <td (dblclick)="edit(row,'Product_Code')">
+                                        <div class="row" *ngIf="row.editFieldName=='Product_Code'">
+                                            <div class="col-md-6">
+                                                <input type="text" [(ngModel)]="updatedProduct_Code"
+                                                    name="updatedProduct_Code" class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9px; margin-left: 2px; margin-top: 1px;">
+                                                <button type="button"
+                                                    (click)="updated_Product_Code(row, updatedProduct_Code)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Product_Code'">
+                                            {{row.Product_Code}}
+                                        </div>
+
+                                    </td>
+                                    <td (dblclick)="edit(row,'Order_Type')">
+                                        <div class="row" *ngIf="row.editFieldName=='Order_Type'">
+                                            <div class="col-md-6">
+                                                <input type="text" [(ngModel)]="updatedOrder_Type"
+                                                    name="updatedOrder_Type" class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9px;margin-left: 2px; margin-top: 1px;">
+                                                <button type="button"
+                                                    (click)="updated_Order_Type(row, updatedOrder_Type)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Order_Type'">
+                                            {{row.Order_Type}}
+                                        </div>
+
+                                    </td>
+                                    <td (dblclick)="edit(row,'Euro_Code')">
+                                        <div class="row" *ngIf="row.editFieldName=='Euro_Code'">
+                                            <div class="col-md-6">
+                                                      <input type="text" [(ngModel)]="updatedEuro_Code"
+                                                    name="updatedEuro_Code" class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9px; margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="updated_Euro_Code(row, updatedEuro_Code)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Euro_Code'">
+                                            {{row.Euro_Code}}
+                                        </div>
+
+                                    </td>
+
+                                    <td (dblclick)="edit(row,'Qty')">
+                                        <div class="row" *ngIf="row.editFieldName=='Qty'">
+                                            <div class="col-md-6">
+                                                <input type="number" [(ngModel)]="updatedQty" name="updatedQty"
+                                                    class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9px; margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="updated_Qty(row, updatedQty)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Qty'">
+                                            {{row.Qty}}
+                                        </div>
+
+                                    </td>
+                                    <td (dblclick)="edit(row,'Size')">
+                                        <div class="row" *ngIf="row.editFieldName=='Size'">
+                                            <div class="col-md-6">
+                                                <input type="text" [(ngModel)]="updatedSize" name="updatedSize"
+                                                    class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9px; margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="updated_Size(row, updatedSize)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Size'">
+                                            {{row.Size}}
+                                        </div>
+
+                                    </td>
+                                    <td (dblclick)="edit(row,'Req_Date')">
+                                        <div class="row" *ngIf="row.editFieldName=='Req_Date'">
+                                            <div class="col-md-6">
+                                                    <input type="date" [(ngModel)]="updatedReq_Date"
+                                                    name="updatedReq_Date" class="form-control" />
+                                            </div>
+                                            <div class="col-md-2"
+                                                style="margin-right: 9px; margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="updated_Req_Date(row, updatedReq_Date)"
+                                                    class="btn submit" style="color: greenyellow;">✔</button>
+
+                                            </div>
+                                            <div class="col-md-2" style="margin-left: 2px; margin-top: 1px;">
+                                                <button type="button" (click)="Cancel(row)" class="btn submit"
+                                                    style="width: 10px; color: red;">X</button>
+                                            </div>
+
+                                        </div>
+
+                                        <div *ngIf="row.editFieldName!='Req_Date'">
+                                            {{row.Req_Date}}
+                                        </div>
+
+                                    </td>
+
+                                    <td><button type="button" (click)="deleteprecutsample(i)"
+                                            class="btn submit">Delete</button></td>
+
+                                </tr>
+
+                            </tbody>
+                            <!-- <tbody>
                                 <tr *ngFor="let pm of LoadToxmlPrecutSampleExport; let i = index">
                                     <td>{{ i + 1 }}</td>
                                     <td>{{ pm.Order_No }}</td>
@@ -1092,7 +1323,7 @@
                                             class="btn submit">Delete</button>
                                     </td>
                                 </tr>
-                            </tbody>
+                            </tbody> -->
                             <!-- <tbody>
                                 <tr class="table-row-action edit-action"
                                     *ngFor="let row of rowsPrecutSample; let i=index">
@@ -1302,7 +1533,8 @@
                                     (click)="resetprecutsampleform()">Reset</button>
                                 <button type="button" class="btn submit" (click)="printexportprecutsample()"
                                     style="margin: 10px;">Print</button>
-                                <a class="btn submit" [hidden]="!IsDownload"  style="margin: 10px;" href={{this.getfile}}>Download</a>
+                                <a class="btn submit" [hidden]="!IsDownload" style="margin: 10px;"
+                                    href={{this.getfile}}>Download</a>
 
                                 <p *ngIf="isPrintingStarted">Printing started....</p>
                                 <p *ngIf="isPrintingCompleted">Printing completed....</p>
