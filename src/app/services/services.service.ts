@@ -1,16 +1,18 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Roll, ReleaseCode, PrinterName, tagNumberToPrinTo, NoOfdaylist, GetLibrarianFile, GroupTagNumbers, TagNumberToPrint, TagNumber, WorkCenter, MalasiyaPrecutsample } from './cabmodel.model';
+import { Observable } from 'rxjs';
+import { SampleMeshPrecutTag } from '../export-tag/SampleMeshPrecutTag';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ServicesService {
   constructor(private myhttp: HttpClient) { }
-  //TagUrl :string='http://172.25.1.144:8079/FM_API_NSH/api/';   /// 06
-   TagUrl :string='http://10.79.160.15:8079/FM_API_NSH/api/';   /// 06
 
- // TagUrl: string = 'http://localhost:60771/FM_API_NSH/api/';   /// local
+  // TagUrl :string='http://10.79.160.15:8079/FM_API_NSH/api/';   /// 06
+
+   TagUrl: string = 'http://localhost:60771/FM_API_NSH/api/';   /// local
 
 
   //TagUrl :string='http://protag.natsteel.com.sg:8095/FM_API_NSH/api/';   /// 10
@@ -557,9 +559,45 @@ export class ServicesService {
 
   //start added by Manoj More for sample mesh 15 Oct 2026
   printexportprecutsampleExport(SONumber: string, ItemNumber: string, templatename: string, printername: string, OrderType: string) {
-    return this.myhttp.get(this.TagUrl + "MeshManualPrinting/PrintMeshManualTagExport?SONumber=" + SONumber + "&ItemNumber=" + ItemNumber + "&templatename=" + templatename + "&printername=" + printername + "&OrderType=" + OrderType);
-   }
- 
+    return this.myhttp.get(this.TagUrl + "ExportTagPrinting/PrintMeshManualTagExport?SONumber=" + SONumber + "&ItemNumber=" + ItemNumber + "&templatename=" + templatename + "&printername=" + printername + "&OrderType=" + OrderType);
+  }
+
+  PrintMeshManualTagExportPost(PrintTemplateData: any): Observable<any> {
+    // const headers = new HttpHeaders({
+    //   'Content-Type': 'application/json',
+    //   'Accept': 'application/json'
+    // });
+    // console.log('Service Called');
+
+    return this.myhttp.post(this.TagUrl + "ExportTagPrinting/PrintMeshManualTagExportPost", PrintTemplateData, {});
+
+  }
+
+  // PrintMeshManualTagExportPost(): Observable<any> {
+  //   // const headers = new HttpHeaders({
+  //   //   'Content-Type': 'application/json',
+  //   //   'Accept': 'application/json'
+  //   // });
+  //   // console.log('Service Called');
+
+  //    return this.myhttp.post(this.TagUrl + 'ExportTagPrinting/PrintMeshManualTagExportPost', {})
+
+  //   //return this.myhttp.post('http://localhost:60771/FM_API_NSH/api/Test/Ping',{})
+
+  //   // const headers = new HttpHeaders({
+  //   //   'Content-Type': 'application/json',
+  //   //   'Accept': 'application/json'
+  //   // });
+
+  //   // return this.myhttp.post(
+  //   //   'http://localhost:60771/FM_API_NSH/api/ExportTagPrinting/PrintMeshManualTagExportPost',
+  //   //   {},
+  //   //   { headers: headers }
+  //   // );
+
+  // }
+
+
 
   //end added by Manoj More for sample mesh 15 Oct 2026
 
@@ -781,11 +819,11 @@ export class ServicesService {
 
 
   GetGrade2() {
-  return this.myhttp.post(
-    this.TagUrl + "MeshManualPrinting/TestPost",
-    {}
-  );
-}
+    return this.myhttp.post(
+      this.TagUrl + "MeshManualPrinting/TestPost",
+      {}
+    );
+  }
 
   //end : sample mesh
 

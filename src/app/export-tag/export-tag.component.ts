@@ -4,6 +4,8 @@ import { NoOfTags, LoadxmlMesh, MalasiyaSirim, MalasiyaPrecut, MalasiyaPrecutsam
 import { NgxSpinnerService } from "ngx-spinner";
 import { AppComponent } from '../app.component';
 import { ActivatedRoute } from '@angular/router';
+import { SampleMeshPrecutTag } from './SampleMeshPrecutTag';
+import { HttpClient } from '@angular/common/http';
 //import * as JsonToXML from "js2xmlparser";
 
 
@@ -90,7 +92,8 @@ export class ExportTagComponent implements OnInit {
 
   loader = 'assets/img/loader.gif';
 
-  constructor(public service: ServicesService,
+  constructor(private myhttp: HttpClient,
+    public service: ServicesService,
     private SpinnerService: NgxSpinnerService,
     private router: ActivatedRoute,
     private appcomp: AppComponent) {
@@ -192,6 +195,17 @@ export class ExportTagComponent implements OnInit {
   updatedcustpo: any;
   updatednooftag: any;
   appendqtysizemesh: any;
+
+
+  updatedOrder_No: any;
+  updatedItem_No: any;
+  updatedCust_Name: any;
+  updatedProduct_Code: any;
+  updatedOrder_Type: any;
+  updatedEuro_Code: any;
+  updatedQty: any;
+  updatedSize: any;
+  updatedReq_Date: any;
 
   //my var
 
@@ -792,6 +806,46 @@ export class ExportTagComponent implements OnInit {
     row2.editFieldName = '';
   }
 
+  //// start add by manoj more 19-11-2026 for edit grid values
+  update_Order_No(row: any, field: any) {
+    row.Order_No = field;
+    row.editFieldName = '';
+  }
+  update_Item_No(row: any, field: any) {
+    row.Item_No = field;
+    row.editFieldName = '';
+  }
+  update_Cust_Name(row: any, field: any) {
+    row.Cust_Name = field;
+    row.editFieldName = '';
+  }
+  updated_Product_Code(row: any, field: any) {
+    row.Product_Code = field;
+    row.editFieldName = '';
+  }
+  updated_Order_Type(row: any, field: any) {
+    row.Order_Type = field;
+    row.editFieldName = '';
+  }
+  updated_Euro_Code(row: any, field: any) {
+    row.Euro_Code = field;
+    row.editFieldName = '';
+  }
+  updated_Qty(row: any, field: any) {
+    row.Qty = field;
+    row.editFieldName = '';
+  }
+  updated_Size(row: any, field: any) {
+    row.Size = field;
+    row.editFieldName = '';
+  }
+  updated_Req_Date(row: any, field: any) {
+    row.Req_Date = field;
+    row.editFieldName = '';
+  }
+  //// end add by manoj more 19-11-2026 for edit grid values
+
+
   LoadToTable() {
 
     this.ItemsArray = [this.selectproductmesh, this.selectedQtySizeMesh, this.selectnewGrademesh, this.selecttypemesh, this.SelectedUnitWtmesh, this.selectedDOMMesh, this.SelectedRemarkMesh, this.selectbatchnoMesh, this.selectHeatmesh, this.selectedtNoofTagMesh];
@@ -931,6 +985,7 @@ export class ExportTagComponent implements OnInit {
 
   GetOrderType() {
     try {
+      debugger;
       this.service.GetOrderType().subscribe(data => {
         this.sampleordertype = data;
         if (this.selectnewsampleselectedOrderType != null && this.selectnewsampleselectedOrderType != undefined && this.selectnewsampleselectedOrderType != "") {
@@ -1414,6 +1469,7 @@ export class ExportTagComponent implements OnInit {
   //added by vishal wani for sample mesh 5 jan 2023
   //Changed by Manoj More for sample mesh 15 Oct 2026
 
+  SampleMeshPrecutTag = [];
   tesdemofile: any;
   printexportprecutsample() {
     debugger
@@ -1424,53 +1480,55 @@ export class ExportTagComponent implements OnInit {
     try {
       if (this.printcounter == 0) {
 
-        //         for (let i in this.LoadToxmlPrecutSampleExport) {
-        //           this.tesdemofile.push(
-        //             {
+        for (let i in this.LoadToxmlPrecutSampleExport) {
+          this.tesdemofile.push(
+            {
 
-        // this.ItemNumber = this.LoadToxmlPrecutSampleExport[i].Item_No,
-        //               // qtysize: this.LoadToxmlPrecutSampleExport[i].Qty + '-' + this.LoadToxmlPrecutSampleExport[i].Size,
-        //               // // Size: this.LoadToxmlPrecutSampleExport[i].Size,
-        //               // //Item_No: this.LoadToxmlPrecutSampleExport[i].Item_No,
-        //               // ordertype: this.sampleselectedOrderType, //this.LoadToxmlPrecutSampleExport[i].ordertype,
-        //               // eurocode: this.LoadToxmlPrecutSampleExport[i].Euro_Code,
-        //               // remark: "", //this.LoadToxmlPrecutSampleExport[i].remark,
-        //               // reqdate: this.LoadToxmlPrecutSampleExport[i].Req_Date,
-        //               // noOfTag: "", //this.LoadToxmlPrecutSampleExport[i].noOfTag,
-        //               // tagNumber: "1",
-        //               // printername: this.selectedtPrinterPrecut,
-        //               // templatefile: this.selectTemplatePrecut
-        //             }
-        //           );
-        //         }
+              Order_No: this.LoadToxmlPrecutSampleExport[i].Order_No,
+              Item_No: this.LoadToxmlPrecutSampleExport[i].Item_No,
+              Cust_Name: this.LoadToxmlPrecutSampleExport[i].Cust_Name,
+              Product_Code: this.LoadToxmlPrecutSampleExport[i].Product_Code,
+              Order_Type: this.LoadToxmlPrecutSampleExport[i].Order_Type,
+              Euro_Code: this.LoadToxmlPrecutSampleExport[i].Euro_Code,
+              Qty: this.LoadToxmlPrecutSampleExport[i].Qty,
+              Size: this.LoadToxmlPrecutSampleExport[i].Size,
+              Req_Date: this.LoadToxmlPrecutSampleExport[i].Req_Date,
+              printername: this.selectedtPrinterPrecut,
+              templatefile: this.selectTemplatePrecut
+            }
+          );
+        }
         // string SONumber, string ItemNumber, string templatename, string printername
 
         if (this.LoadToxmlPrecutSampleExport.length != 0) {
           this.ItemNumber = this.LoadToxmlPrecutSampleExport.map(x => x.Item_No).join(',');
 
-          var ordertype = this.LoadToxmlPrecutSampleExport[0].Order_Type;
+          //var ordertype = this.LoadToxmlPrecutSampleExport[0].Order_Type;
 
           if (this.selectTemplatePrecut != "" && this.selectTemplatePrecut != undefined && this.selectedtPrinterPrecut != "" && this.selectedtPrinterPrecut != undefined) {
             this.counter = 1;
             this.printcounter = 1;
             this.isPrintingStarted = true;
             this.isPrintingCompleted = false;
-            this.service.printexportprecutsampleExport(this.SONumber, this.ItemNumber, this.selectTemplatePrecut, this.selectedtPrinterPrecut, ordertype).subscribe(data => {
 
-              if (data != "") {
-                this.printcounter = 0;
-                alert(data);
-                if (data == "Printed Successfully.") {
-                  this.IsDownload = true;
+            this.service.PrintMeshManualTagExportPost(this.tesdemofile)
+              .subscribe({
+                next: (res) => {
+                  console.log(res);
+                  if (res == "Printed Successfully.") {
+                    this.IsDownload = true;
+                    this.printcounter = 0;
+                  }
+                  else {
+                    this.IsDownload = false;
+                  }
+                  this.isPrintingCompleted = true;
+                  this.isPrintingStarted = false;
+                },
+                error: (err) => {
+                  console.log(err);
                 }
-                else {
-                  this.IsDownload = false;
-                }
-                this.isPrintingCompleted = true;
-                this.isPrintingStarted = false;
-              }
-              this.ItemNumber = "";
-            });
+              });
 
           }
           else {
